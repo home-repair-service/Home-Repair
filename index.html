@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Home Repair Booking</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Home Repair">
+<meta name="theme-color" content="#0b3d2e">
+<meta name="claude:search" content="A home repair booking form in Kurdish, Arabic and English. A customer picks a service, describes the problem and prepares a WhatsApp message to request a worker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f3f1ea;--card:#fff;--ink:#14231d;--mute:#5d6b64;--line:#e0ddd2;--go:#0d6b4a;--deep:#0b3d2e;--sun:#ffb52e;--soft:#e8f3ed}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1411;--card:#16201b;--ink:#eaf1ed;--mute:#9db0a6;--line:#29372f;--go:#178a60;--deep:#10261d;--soft:#1c332a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Arabic",system-ui,sans-serif}
+header{background:var(--deep);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 64px;border-radius:0 0 32px 32px}
+.wrap{max-width:520px;margin:auto}
+.langs{display:flex;gap:4px;background:#ffffff1a;padding:4px;border-radius:99px;direction:ltr}
+.langs label{flex:1;position:relative}
+input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+.lang span{display:block;text-align:center;padding:6px 2px;border-radius:99px;font-size:14px;cursor:pointer}
+.lang input:checked+span{background:#fff;color:#0b3d2e;font-weight:800}
+.badge{display:inline-block;margin-top:24px;background:var(--sun);color:#2b1c00;border-radius:99px;padding:2px 14px;font-size:13px;font-weight:600}
+h1{font-size:34px;line-height:1.35;margin:10px 0 4px}
+header p{margin:0;opacity:.85}
+main{max-width:552px;margin:-40px auto 0;padding:0 16px 32px}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px #00000010}
+h2{font-size:17px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile,.chip{position:relative;cursor:pointer}
+.tile span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:100%;min-height:96px;padding:8px 4px;text-align:center;border:2px solid var(--line);border-radius:16px}
+.tile b{font-size:13px;font-weight:600;line-height:1.4}
+svg{width:28px;height:28px;fill:none;stroke:var(--go);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+input:checked+span{border-color:var(--go);background:var(--soft)}
+input:focus-visible+span{outline:3px solid var(--sun)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip span{display:block;padding:8px 16px;border:2px solid var(--line);border-radius:99px;font-size:14px}
+.field{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input:not([type=radio]),textarea{width:100%;padding:13px;font:inherit;color:var(--ink);background:var(--bg);border:2px solid transparent;border-radius:14px}
+input:focus,textarea:focus{outline:0;border-color:var(--go)}
+.btn{display:block;width:100%;padding:16px;border:0;border-radius:16px;background:var(--go);color:#fff;font:800 17px "Noto Sans Arabic",system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);margin-top:8px}
+#out{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:14px;padding:14px;margin:0 0 12px}
+ol{list-style:none;margin:0;padding:0;counter-reset:n}
+li{counter-increment:n;display:flex;gap:12px;align-items:center;margin-top:10px}
+li::before{content:counter(n);width:30px;height:30px;flex:none;border-radius:50%;background:var(--sun);color:#2b1c00;display:grid;place-items:center;font-weight:800}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="langs"><label class="lang"><input type="radio" name="lang" value="bad" checked><span>بادینی</span></label><label class="lang"><input type="radio" name="lang" value="ckb"><span>سۆرانی</span></label><label class="lang"><input type="radio" name="lang" value="ar"><span>العربية</span></label><label class="lang"><input type="radio" name="lang" value="en"><span>English</span></label></div>
+<span class="badge" data-t="badge"></span>
+<h1 data-t="title"></h1>
+<p data-t="intro"></p>
+</div></header>
+<main>
+<form id="f" novalidate>
+<section><h2 data-t="service"></h2><div class="grid"><label class="tile"><input type="radio" name="service" value="0" checked><span><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b data-s="0"></b></span></label><label class="tile"><input type="radio" name="service" value="1"><span><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg><b data-s="1"></b></span></label><label class="tile"><input type="radio" name="service" value="2"><span><svg viewBox="0 0 24 24"><path d="M12 2v20M3.5 7l17 10M3.5 17l17-10"/></svg><b data-s="2"></b></span></label><label class="tile"><input type="radio" name="service" value="3"><span><svg viewBox="0 0 24 24"><path d="M4 4h13v5H4zM17 6h3v6h-8v3M10.500 15h3v6h-3z"/></svg><b data-s="3"></b></span></label><label class="tile"><input type="radio" name="service" value="4"><span><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM6 8h12M9 5.5h1"/><circle cx="12" cy="14.500" r="3.500"/></svg><b data-s="4"></b></span></label><label class="tile"><input type="radio" name="service" value="5"><span><svg viewBox="0 0 24 24"><path d="M14 6a4 4 0 0 0 5 5l-8 9-3-3 9-8a4 4 0 0 1-3-3z"/></svg><b data-s="5"></b></span></label></div></section>
+<section><h2 data-t="details"></h2>
+<label class="field" for="name" data-t="name"></label><input id="name" required>
+<label class="field" for="area" data-t="area"></label><input id="area" required>
+<label class="field" for="problem" data-t="problem"></label><textarea id="problem" rows="3" required></textarea></section>
+<section><h2 data-t="when"></h2><div class="chips"><label class="chip"><input type="radio" name="when" value="0" checked><span data-w="0"></span></label><label class="chip"><input type="radio" name="when" value="1"><span data-w="1"></span></label><label class="chip"><input type="radio" name="when" value="2"><span data-w="2"></span></label><label class="chip"><input type="radio" name="when" value="3"><span data-w="3"></span></label></div></section>
+<p id="error" role="alert"></p>
+<button class="btn" data-t="prepare"></button>
+</form>
+<section id="result" hidden style="margin-top:14px">
+<div id="out"></div>
+<a class="btn" id="wa" target="_blank" rel="noopener" data-t="send"></a>
+<button type="button" class="btn ghost" id="copy" data-t="copy"></button>
+<p id="note"></p>
+</section>
+<section style="margin-top:14px"><h2 data-t="how"></h2><ol><li data-p="0"></li><li data-p="1"></li><li data-p="2"></li></ol></section>
+</main>
+<script>
+// Edit these two lines
+const BUSINESS = ""; // your business name; empty uses the translated title
+const WHATSAPP = ""; // business number only: country code + number, digits only
+const T = {
+ "en": {
+  "title": "Home Repair",
+  "intro": "Choose a service, tell us the problem and send your request on WhatsApp.",
+  "service": "Service",
+  "services": [
+   "Electrician",
+   "Plumber",
+   "AC repair",
+   "Painting",
+   "Appliance repair",
+   "Other"
+  ],
+  "name": "Your name",
+  "area": "Neighborhood",
+  "problem": "What is the problem?",
+  "when": "When do you need it?",
+  "whens": [
+   "As soon as possible",
+   "Today",
+   "Tomorrow",
+   "This week"
+  ],
+  "prepare": "Prepare my request",
+  "send": "Send on WhatsApp",
+  "copy": "Copy message",
+  "new": "New request",
+  "note": "Your request is not sent until you press Send in WhatsApp.",
+  "copied": "Copied.",
+  "fail": "Select the text above and copy it.",
+  "badge": "Home repair, made easy",
+  "details": "Your details",
+  "how": "How it works",
+  "steps": [
+   "Choose a service",
+   "Describe the problem",
+   "Send it on WhatsApp"
+  ],
+  "ph_name": "Write your name",
+  "ph_area": "Where is the house?",
+  "ph_problem": "Example: the AC is not cooling",
+  "required": "Please fill in this field.",
+  "inactive": "Booking is not active yet: the WhatsApp number is missing."
+ },
+ "ar": {
+  "title": "صيانة المنازل",
+  "intro": "اختر الخدمة، وأخبرنا بالمشكلة، وأرسل طلبك عبر واتساب.",
+  "service": "الخدمة",
+  "services": [
+   "كهربائي",
+   "سبّاك",
+   "تصليح المكيّفات",
+   "صباغة",
+   "تصليح الأجهزة المنزلية",
+   "أخرى"
+  ],
+  "name": "الاسم",
+  "area": "الحي",
+  "problem": "ما هي المشكلة؟",
+  "when": "متى تحتاج الخدمة؟",
+  "whens": [
+   "بأسرع وقت",
+   "اليوم",
+   "غداً",
+   "هذا الأسبوع"
+  ],
+  "prepare": "جهّز طلبي",
+  "send": "أرسل عبر واتساب",
+  "copy": "انسخ الرسالة",
+  "new": "طلب جديد",
+  "note": "لن يُرسل طلبك حتى تضغط زر الإرسال في واتساب.",
+  "copied": "تم النسخ.",
+  "fail": "حدّد النص أعلاه وانسخه.",
+  "badge": "صيانة منزلك بسهولة",
+  "details": "معلوماتك",
+  "how": "كيف تعمل الخدمة",
+  "steps": [
+   "اختر الخدمة",
+   "صف المشكلة",
+   "أرسل الطلب عبر واتساب"
+  ],
+  "ph_name": "اكتب اسمك",
+  "ph_area": "أين يقع المنزل؟",
+  "ph_problem": "مثال: المكيّف لا يبرّد",
+  "required": "يرجى ملء هذا الحقل.",
+  "inactive": "الحجز غير مفعّل بعد: رقم واتساب غير مضاف."
+ },
+ "ckb": {
+  "title": "چاککردنەوەی ماڵ",
+  "intro": "خزمەتگوزارییەک هەڵبژێرە، کێشەکەمان پێ بڵێ و داواکارییەکەت بە واتساپ بنێرە.",
+  "service": "خزمەتگوزاری",
+  "services": [
+   "کارەباچی",
+   "بۆریچی",
+   "چاککردنەوەی سپلیت",
+   "بۆیاغ",
+   "چاککردنەوەی ئامێرەکانی ماڵ",
+   "هیتر"
+  ],
+  "name": "ناوت",
+  "area": "گەڕەک",
+  "problem": "کێشەکە چییە؟",
+  "when": "کەی پێویستتە؟",
+  "whens": [
+   "بە زووترین کات",
+   "ئەمڕۆ",
+   "سبەینێ",
+   "ئەم هەفتەیە"
+  ],
+  "prepare": "داواکارییەکەم ئامادە بکە",
+  "send": "بە واتساپ بینێرە",
+  "copy": "نامەکە کۆپی بکە",
+  "new": "داواکارییەکی نوێ",
+  "note": "داواکارییەکەت نانێردرێت تا لە واتساپ دوگمەی ناردن دانەگریت.",
+  "copied": "کۆپی کرا.",
+  "fail": "نووسینەکەی سەرەوە دیاری بکە و کۆپی بکە.",
+  "badge": "چاککردنەوەی ماڵ بە ئاسانی",
+  "details": "زانیارییەکانت",
+  "how": "چۆن کار دەکات",
+  "steps": [
+   "خزمەتگوزارییەک هەڵبژێرە",
+   "کێشەکە باس بکە",
+   "بە واتساپ بینێرە"
+  ],
+  "ph_name": "ناوت بنووسە",
+  "ph_area": "ماڵەکە لە کوێیە؟",
+  "ph_problem": "نموونە: سپلیتەکە سارد ناکاتەوە",
+  "required": "تکایە ئەم خانەیە پڕ بکەرەوە.",
+  "inactive": "داواکردن هێشتا چالاک نییە: ژمارەی واتساپ زیاد نەکراوە."
+ },
+ "bad": {
+  "title": "چێکرنا مالێ",
+  "intro": "خزمەتەکێ هەلبژێرە، ئاریشا خۆ بێژە مە و داخازا خۆ ب واتساپێ فرێکە.",
+  "service": "خزمەت",
+  "services": [
+   "کارەباچی",
+   "بۆریچی",
+   "چێکرنا سپلیتێ",
+   "بۆیاغ",
+   "چێکرنا ئامیرێن مالێ",
+   "تشتەکێ دی"
+  ],
+  "name": "ناڤێ تە",
+  "area": "تاخ",
+  "problem": "ئاریشە چیە؟",
+  "when": "کەنگی پێدڤیە؟",
+  "whens": [
+   "ب زویترین دەم",
+   "ئەڤرۆ",
+   "سوباهی",
+   "ئەڤ حەفتیە"
+  ],
+  "prepare": "داخازا من بەرهەڤ بکە",
+  "send": "ب واتساپێ فرێکە",
+  "copy": "نامێ کۆپی بکە",
+  "new": "داخازەکا نوی",
+  "note": "داخازا تە ناهێتە فرێکرن هەتا د واتساپێ دا دوگمەیا فرێکرنێ نەدەی.",
+  "copied": "هاتە کۆپیکرن.",
+  "fail": "نڤیسینا ل سەری دیاربکە و کۆپی بکە.",
+  "badge": "چێکرنا مالێ ب ساناهی",
+  "details": "پێزانینێن تە",
+  "how": "چاوا کار دکەت",
+  "steps": [
+   "خزمەتەکێ هەلبژێرە",
+   "ئاریشێ بێژە",
+   "ب واتساپێ فرێکە"
+  ],
+  "ph_name": "ناڤێ خۆ بنڤیسە",
+  "ph_area": "مال ل کیڤەیە؟",
+  "ph_problem": "نموونە: سپلیت سار ناکەت",
+  "required": "هیڤیە ڤێ خانێ پڕ بکە.",
+  "inactive": "داخازکرن هێشتا کار ناکەت: ژمارا واتساپێ نەهاتیە زێدەکرن."
+ }
+};
+const $ = id => document.getElementById(id);
+const all = q => document.querySelectorAll(q);
+const picked = n => document.querySelector(`input[name=${n}]:checked`).value;
+const fields = ["name","area","problem"];
+let t = T.bad;
+function setLang() {
+  const code = picked("lang");
+  t = T[code];
+  document.documentElement.lang = code === "bad" ? "ku" : code;
+  document.documentElement.dir = code === "en" ? "ltr" : "rtl";
+  all("[data-t]").forEach(e => e.textContent = t[e.dataset.t]);
+  if (BUSINESS) document.querySelector("h1").textContent = BUSINESS;
+  document.title = BUSINESS || t.title;
+  all("[data-s]").forEach(e => e.textContent = t.services[e.dataset.s]);
+  all("[data-w]").forEach(e => e.textContent = t.whens[e.dataset.w]);
+  all("[data-p]").forEach(e => e.textContent = t.steps[e.dataset.p]);
+  fields.forEach(i => $(i).placeholder = t["ph_" + i]);
+  $("error").textContent = "";
+  $("result").hidden = true;
+}
+all("input[name=lang]").forEach(r => r.addEventListener("change", () => {
+  setLang();
+  try { localStorage.setItem("lang", r.value); } catch (e) {}
+}));
+$("f").addEventListener("input", () => { $("result").hidden = true; $("error").textContent = ""; });
+$("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const empty = fields.find(i => !$(i).value.trim());
+  if (empty) { $("error").textContent = t[empty] + " — " + t.required; $(empty).focus(); return; }
+  const msg = [t.new + ": " + (BUSINESS || t.title),
+    t.service + ": " + t.services[picked("service")],
+    t.name + ": " + $("name").value, t.area + ": " + $("area").value,
+    t.when + " " + t.whens[picked("when")], t.problem + " " + $("problem").value].join("\n");
+  $("out").textContent = msg;
+  $("result").hidden = false;
+  $("wa").hidden = !WHATSAPP;
+  $("wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+  $("note").textContent = WHATSAPP ? t.note : t.inactive;
+  $("result").scrollIntoView({behavior: "smooth"});
+});
+$("copy").addEventListener("click", () => navigator.clipboard.writeText($("out").textContent).then(
+  () => $("note").textContent = t.copied, () => $("note").textContent = t.fail));
+window.claude?.hot?.snapshot(() => ({r: ["lang","service","when"].map(picked), f: fields.map(i => $(i).value)}));
+const start = d => {
+  let lang = d?.r?.[0];
+  try { lang = lang || localStorage.getItem("lang"); } catch (e) {}
+  ["lang","service","when"].forEach((n, i) => {
+    const v = i ? d?.r?.[i] : lang;
+    const r = document.querySelector(`input[name=${n}][value="${v}"]`);
+    if (r) r.checked = true;
+  });
+  fields.forEach((id, i) => $(id).value = d?.f?.[i] ?? $(id).value);
+  setLang();
+};
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+</script>
+</body>
+</html>
